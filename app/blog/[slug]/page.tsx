@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import RelatedPosts from '@/components/RelatedPosts';
+import LocalLinks from '@/components/LocalLinks';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -84,7 +85,8 @@ export default async function Page({params}:Props) {
           <div className={css.cta}>تحتاج معاينة في الشيخ زايد أو القاهرة الجديدة؟ <Link href="/contact-us">تواصل مع الفريق</Link></div>
         </article>
       </div>
-    <RelatedPosts posts={BLOG_POSTS} slug={p.slug}/>
+      <LocalLinks guide={p.slug} />
+      <RelatedPosts posts={BLOG_POSTS} slug={p.slug}/>
       </main>
     <Footer/>
   </>;

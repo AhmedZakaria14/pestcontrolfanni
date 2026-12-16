@@ -1,3 +1,4 @@
+import { localServices } from '@/lib/localServices';
 import { MetadataRoute } from 'next';
 import { SERVICES_DATA, PROJECTS_DATA, TEAM_MEMBERS, BLOG_POSTS } from '@/lib/siteData';
 
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services',
     '/areas/sheikh-zayed',
     '/areas/new-cairo',
+    ...localServices.map(item => item.path),
     '/pest-identifier',
     '/warranty-verify',
     '/projects',

@@ -4,6 +4,7 @@ import { use, useState } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import LocalLinks from '@/components/LocalLinks';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
@@ -270,6 +271,7 @@ export default function ServiceDetailPage({
             </div>
           </div>
         </div>
+      <LocalLinks service={service.slug} />
       </main>
 
       <Footer />

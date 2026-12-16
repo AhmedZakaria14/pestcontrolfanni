@@ -9,6 +9,7 @@ interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultService?: string;
+  defaultArea?: string;
   initialService?: string;
 }
 
@@ -16,6 +17,7 @@ export default function BookingModal({
   isOpen,
   onClose,
   defaultService,
+  defaultArea = '',
   initialService: propInitialService,
 }: BookingModalProps) {
   const { t, company, siteData, isRTL, locale } = useLanguage();
@@ -27,7 +29,7 @@ export default function BookingModal({
     name: '',
     phone: '',
     service: chosenService,
-    area: '',
+    area: defaultArea,
     notes: '',
   });
   const [submitted, setSubmitted] = useState(false);
