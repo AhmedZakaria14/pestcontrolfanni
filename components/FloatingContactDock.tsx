@@ -79,7 +79,7 @@ function ContactDock() {
           'مرحباً بالمركز الفني المتخصص، أود حجز موعد خدمة مكافحة أو الاستفسار عن الخدمات المتاحة.'
         );
 
-  const instagramUrl = 'https://www.instagram.com/pestcontrol_egypt';
+  const instagramUrl = 'https://www.instagram.com/center_pest_control8/';
 
   return (
     <aside
