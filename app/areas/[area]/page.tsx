@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import LocalLinks from '@/components/LocalLinks';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -84,6 +85,7 @@ export default async function Area(props:Props) {
               </div>
             </section>)}
         </div>
+        <LocalLinks parent={a.area} />
         <section className="bg-[#033F2D] text-white rounded-3xl my-10 p-6 md:p-10">
           <h2 className="text-2xl font-black text-white">ما المعلومات المطلوبة قبل حجز المعاينة؟</h2>
           <p className="my-5">{a.booking}</p>

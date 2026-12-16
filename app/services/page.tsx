@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import ServiceAreas from '@/components/ServiceAreas';
+import LocalLinks from '@/components/LocalLinks';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
@@ -81,6 +82,7 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+      <LocalLinks />
       </main>
 
       <Footer />
