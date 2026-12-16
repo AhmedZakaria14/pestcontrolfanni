@@ -159,6 +159,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/areas/sheikh-zayed" className="hover:text-[#C7F268]">
+                  {locale === 'en' ? 'Sheikh Zayed' : 'مكافحة حشرات الشيخ زايد'}
+                </Link>
+              </li>
+              <li>
+                <Link href="/areas/new-cairo" className="hover:text-[#C7F268]">
+                  {locale === 'en' ? 'New Cairo' : 'مكافحة حشرات القاهرة الجديدة'}
+                </Link>
+              </li>
+              <li>
                 <Link
                   href="/pest-identifier"
                   className="text-[#C7F268] font-bold hover:underline transition-colors flex items-center gap-1.5"

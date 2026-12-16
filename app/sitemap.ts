@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/our-team',
     ...TEAM_MEMBERS.map(member => '/our-team/' + member.slug),
     '/services',
+    '/areas/sheikh-zayed',
+    '/areas/new-cairo',
     '/pest-identifier',
     '/warranty-verify',
     '/projects',
