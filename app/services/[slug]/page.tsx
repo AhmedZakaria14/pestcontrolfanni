@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import LocalLinks from '@/components/LocalLinks';
+import VillaInspection from '@/components/VillaInspection';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
@@ -76,7 +77,7 @@ export default function ServiceDetailPage({
                     referrerPolicy="no-referrer"
                   />
                   <div
-                    className={`absolute top-6 ${
+                    className={`absolute top-6 max-w-[calc(100%-3rem)] ${
                       isRTL ? 'right-6' : 'left-6'
                     } bg-[#033F2D] text-[#C7F268] text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg`}
                   >
@@ -89,12 +90,17 @@ export default function ServiceDetailPage({
                   <h2 className="text-3xl sm:text-4xl font-black text-[#033F2D]">
                     {locale === 'en'
                       ? `Integrated Professional Solutions for ${service.title}`
-                      : `حلول احترافية متكاملة لـ ${service.title}`}
+                      : service.slug === 'residential-pest-control'
+                        ? 'كيف نحدد مصدر الحشرات داخل المنزل وخارجه؟'
+                        : `حلول احترافية متكاملة لـ ${service.title}`}
                   </h2>
                   <p className="text-[#484C44] text-base leading-relaxed">
                     {service.longDescription}
                   </p>
                 </div>
+
+                {locale === 'ar' && service.slug === 'residential-pest-control' &&
+                  <VillaInspection onBook={() => setBookingOpen(true)} />}
 
                 {/* Inclusions & Features */}
                 <div className="space-y-4 pt-4 border-t border-gray-100">

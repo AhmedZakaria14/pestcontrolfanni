@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
@@ -34,12 +35,25 @@ export default function AboutUsPage() {
 
       <main className="flex-1">
         <PageBanner
-          title={t.navAbout}
+          title={locale === 'ar' ? 'عن المركز الفني المتخصص' : t.navAbout}
           breadcrumbs={[{ label: t.navAbout }]}
         />
 
         {/* About Main Component */}
         <AboutSection />
+
+        {locale === 'ar' && (
+          <section className="max-w-5xl mx-auto px-5 pb-14 text-right">
+            <h2 className="text-2xl font-bold text-[#033F2D] mb-4">كيف تتواصل مع المركز الفني المتخصص؟</h2>
+            <p className="leading-9">لطلب معاينة، اختر نوع العقار ومكان ظهور المشكلة. إذا كنت تتابع زيارة سابقة، جهّز رقم الطلب أو كود الضمان عند التواصل مع الفريق.</p>
+            <div className="mt-5 flex flex-wrap gap-5 font-bold text-emerald-800 underline underline-offset-4">
+              <Link href="/services/residential-pest-control">مكافحة الحشرات للفيلات والمنازل</Link>
+              <Link href="/services/rodent-control">مكافحة القوارض</Link>
+              <Link href="/contact-us">تواصل مع المركز</Link>
+              <Link href="/warranty-verify">تحقق من الضمان</Link>
+            </div>
+          </section>
+        )}
 
         {/* Value Focus Band */}
         <section className="py-14 bg-[#033F2D] text-white">
