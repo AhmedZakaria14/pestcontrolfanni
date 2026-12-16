@@ -22,7 +22,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://centerpestcontrol.c
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'المركز الفني المتخصص | مكافحة الحشرات والقوارض بمصر',
+    default: 'مكافحة الحشرات والقوارض في القاهرة والجيزة | المركز الفني المتخصص',
     template: '%s | المركز الفني المتخصص',
   },
   description:
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     apple: COMPANY_IMAGES.logo,
   },
   openGraph: {
-    title: 'المركز الفني المتخصص | مكافحة الحشرات والقوارض بمصر',
+    title: 'مكافحة الحشرات والقوارض في القاهرة والجيزة | المركز الفني المتخصص',
     description:
       'خدمات المركز الفني المتخصص لمكافحة بق الفراش والصراصير والأبراص والقوارض في الشيخ زايد والقاهرة الجديدة والقاهرة والجيزة. اطلب معاينة لمنزلك أو فيلتك.',
     type: 'website',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'المركز الفني المتخصص | مكافحة الحشرات والقوارض بمصر',
+    title: 'مكافحة الحشرات والقوارض في القاهرة والجيزة | المركز الفني المتخصص',
     description:
       'خدمات المركز الفني المتخصص لمكافحة بق الفراش والصراصير والأبراص والقوارض في الشيخ زايد والقاهرة الجديدة والقاهرة والجيزة. اطلب معاينة لمنزلك أو فيلتك.',
     images: [COMPANY_IMAGES.logo],

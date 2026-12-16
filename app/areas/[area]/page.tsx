@@ -85,6 +85,7 @@ export default async function Area(props:Props) {
               </div>
             </section>)}
         </div>
+        <p className="mt-8 leading-8">إذا امتدت المشكلة من الحديقة إلى أكثر من غرفة، راجع <Link className="underline text-emerald-800 font-bold" href="/services/residential-pest-control">خدمة مكافحة الحشرات للفيلات والمنازل</Link> لتحديد المساحات المطلوبة قبل الحجز.</p>
         <LocalLinks parent={a.area} />
         <section className="bg-[#033F2D] text-white rounded-3xl my-10 p-6 md:p-10">
           <h2 className="text-2xl font-black text-white">ما المعلومات المطلوبة قبل حجز المعاينة؟</h2>
