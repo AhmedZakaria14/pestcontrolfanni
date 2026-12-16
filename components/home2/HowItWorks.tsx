@@ -107,6 +107,7 @@ export default function HowItWorks() {
                     src={s.image}
                     alt={s.title}
                     fill
+                    sizes="(max-width: 639px) 94vw, (max-width: 1023px) 45vw, 290px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />

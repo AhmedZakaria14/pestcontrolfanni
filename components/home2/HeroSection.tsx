@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -71,17 +71,36 @@ const HERO_IMAGES_EN = [
 ];
 
 export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionProps) {
+  const slider = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
   const [currentImgIndex, setCurrentImgIndex] = useState(0);
   const { t, company, isRTL, locale } = useLanguage();
 
   const heroImages = locale === 'en' ? HERO_IMAGES_EN : HERO_IMAGES_AR;
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentImgIndex((prev) => (prev + 1) % heroImages.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, [heroImages.length]);
+    if (!slider.current || reducedMotion) return;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let onScreen = false;
+    const update = () => {
+      clearInterval(timer);
+      if (!onScreen || document.hidden) return;
+      timer = setInterval(() => {
+        setCurrentImgIndex((prev) => (prev + 1) % heroImages.length);
+      }, 4500);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    });
+    observer.observe(slider.current);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      clearInterval(timer);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, [heroImages.length, reducedMotion]);
 
   const nextImage = () => {
     setCurrentImgIndex((prev) => (prev + 1) % heroImages.length);
@@ -103,9 +122,10 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
       <div className="absolute inset-0 z-0">
         <Image
           src={COMPANY_IMAGES.mainHeroBg}
-          alt="خلفية الواجهة الرئيسية"
+          alt=""
           fill
-          priority
+          sizes="(max-width: 700px) 100vw, 768px"
+          fetchPriority="low"
           className="object-cover object-center opacity-30 sm:opacity-35 transition-opacity duration-1000 scale-105"
           referrerPolicy="no-referrer"
         />
@@ -114,12 +134,12 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
 
       {/* Decorative corner background elements */}
       <motion.div
-        animate={{ scale: [1, 1.15, 1], opacity: [0.1, 0.18, 0.1] }}
+        animate={reducedMotion ? false : { scale: [1, 1.15, 1], opacity: [0.1, 0.18, 0.1] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute top-0 left-0 w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] bg-[#C7F268]/15 rounded-full blur-3xl pointer-events-none z-0"
       />
       <motion.div
-        animate={{ scale: [1, 1.2, 1], opacity: [0.05, 0.12, 0.05] }}
+        animate={reducedMotion ? false : { scale: [1, 1.2, 1], opacity: [0.05, 0.12, 0.05] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
         className="absolute -bottom-20 -right-20 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] bg-[#C7F268]/10 rounded-full blur-2xl pointer-events-none z-0"
       />
@@ -130,9 +150,6 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
           <div className="lg:col-span-7 space-y-6">
             {/* Top Subtitle Badge */}
             <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C7F268]/15 border border-[#C7F268]/30 text-[#C7F268] text-xs sm:text-sm font-bold tracking-wider"
             >
               <Leaf className="w-4 h-4 text-[#C7F268]" />
@@ -146,15 +163,11 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
                 text={t.heroHeadline}
                 highlightWords={t.heroHighlightWords}
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-black text-white leading-[1.3] tracking-tight"
-                delay={0.15}
               />
             </div>
 
             {/* Supporting Description */}
             <motion.p
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="text-white/85 text-base sm:text-lg leading-relaxed max-w-2xl font-normal"
             >
               {t.heroDesc}
@@ -162,9 +175,6 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
 
             {/* Value Highlights */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.45 }}
               className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-white/90 font-medium pt-1"
             >
               <div className="flex items-center gap-2">
@@ -187,9 +197,6 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
 
             {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="pt-3 flex flex-wrap items-center gap-4 sm:gap-5"
             >
               {/* Primary CTA */}
@@ -228,9 +235,6 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
 
             {/* Quick Contact Strip */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.65 }}
               className="pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 text-sm"
             >
               <div className="flex items-center gap-2">
@@ -252,18 +256,15 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
           </div>
 
           {/* Right Hero Image (5 cols) */}
-          <div className="lg:col-span-5 relative flex flex-col items-center">
+          <div ref={slider} className="lg:col-span-5 relative flex flex-col items-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="relative w-full max-w-md lg:max-w-none aspect-[4/5] flex items-center justify-center"
             >
               <div className="absolute inset-4 rounded-3xl bg-gradient-to-tr from-[#C7F268]/20 to-transparent border border-white/10 rotate-2" />
 
               {/* Main Displayed Image with Animation */}
               <div className="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 bg-emerald-950">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={currentHeroImg.src}
                     initial={{ opacity: 0, scale: 1.04 }}
@@ -276,7 +277,8 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
                       src={currentHeroImg.src}
                       alt={currentHeroImg.title}
                       fill
-                      priority
+                      sizes="(max-width: 480px) 94vw, (max-width: 1023px) 448px, (max-width: 1280px) 39vw, 490px"
+                      priority={currentImgIndex === 0}
                       className="object-cover z-10 hover:scale-105 transition-transform duration-700 ease-out"
                       referrerPolicy="no-referrer"
                     />
@@ -317,7 +319,7 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
 
               {/* Floating Feature Badge */}
               <motion.div
-                animate={{ y: [0, -6, 0] }}
+                animate={reducedMotion ? false : { y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                 className={`absolute bottom-4 ${
                   isRTL ? 'right-2 sm:-right-4 text-right' : 'left-2 sm:-left-4 text-left'
@@ -347,7 +349,7 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
                       : 'border-white/30 opacity-60 hover:opacity-100'
                   }`}
                 >
-                  <Image src={img.src} alt={img.title} fill className="object-cover" referrerPolicy="no-referrer" />
+                  <Image src={img.src} alt={img.title} fill sizes="48px" className="object-cover" referrerPolicy="no-referrer" />
                 </button>
               ))}
             </div>

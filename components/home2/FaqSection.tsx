@@ -33,6 +33,7 @@ export default function FaqSection() {
                   src="/assets/company/img7_1_19_22.jpg"
                   alt={locale === 'en' ? 'Pest control FAQs and guidelines' : 'الأسئلة الشائعة وإرشادات المكافحة'}
                   fill
+                  sizes="(max-width: 1023px) 90vw, (max-width: 1280px) 48vw, 600px"
                   className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   referrerPolicy="no-referrer"
                 />

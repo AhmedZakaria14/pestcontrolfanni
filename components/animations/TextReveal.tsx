@@ -13,7 +13,23 @@ interface TextRevealProps {
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'span';
 }
 
-export default function TextReveal({
+export default function TextReveal(props: TextRevealProps) {
+  if (props.as !== 'h1') return <AnimatedText {...props} />;
+  const { text, className, highlightWords = [], highlightClass = 'text-[#C7F268]' } = props;
+  const normalize = (value:string) => value.replace(/[^\p{L}\p{N}&]/gu, '').toLowerCase();
+  const highlighted = new Set(highlightWords.map(normalize));
+  return (
+    <h1 className={className}>
+      {text.split(' ').map((word, index) => (
+        <span key={index} className={highlighted.has(normalize(word)) ? highlightClass : undefined}>
+          {index > 0 ? ' ' : ''}{word}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+function AnimatedText({
   text,
   className = '',
   highlightWords = [],

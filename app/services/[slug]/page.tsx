@@ -70,6 +70,7 @@ export default function ServiceDetailPage({
                     src={service.image}
                     alt={service.title}
                     fill
+                    sizes="(max-width: 1023px) 94vw, (max-width: 1280px) 63vw, 800px"
                     priority
                     className="object-cover"
                     referrerPolicy="no-referrer"

@@ -62,6 +62,7 @@ export default function ProjectDetailPage({
                     src={project.image}
                     alt={project.title}
                     fill
+                    sizes="(max-width: 1023px) 94vw, (max-width: 1280px) 63vw, 800px"
                     priority
                     className="object-cover"
                     referrerPolicy="no-referrer"
