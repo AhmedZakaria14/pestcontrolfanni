@@ -1,14 +1,15 @@
 'use client';
 
-import { use, useState } from 'react';
+import { use } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import ArticleComments from '@/components/ArticleComments';
 import RelatedPosts from '@/components/RelatedPosts';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
-import { Calendar, User, Clock, Tag, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar, User, Clock, Tag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 
 export default function BlogPostDetailPage({
@@ -17,7 +18,6 @@ export default function BlogPostDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const resolvedParams = use(params);
-  const [commentSent, setCommentSent] = useState(false);
   const { t, siteData, isRTL, locale, dir } = useLanguage();
 
   const post =
@@ -26,12 +26,6 @@ export default function BlogPostDetailPage({
   if (!post) {
     notFound();
   }
-
-  const handleComment = (e: React.FormEvent) => {
-    e.preventDefault();
-    setCommentSent(true);
-    setTimeout(() => setCommentSent(false), 4000);
-  };
 
   return (
     <div
@@ -147,66 +141,7 @@ export default function BlogPostDetailPage({
                   ))}
                 </div>
 
-                {/* Comment Form */}
-                <div
-                  className={`mt-12 p-8 rounded-3xl bg-[#F6F8F5] border border-gray-100 space-y-6 ${
-                    isRTL ? 'text-right' : 'text-left'
-                  }`}
-                >
-                  <h3 className="text-2xl font-bold text-[#033F2D]">
-                    {locale === 'en' ? 'Leave a Comment or Inquiry' : 'اترك تعليقاً أو استفساراً'}
-                  </h3>
-                  <p className="text-xs text-gray-500">
-                    {locale === 'en'
-                      ? 'Your email will not be published. Required fields are marked with *'
-                      : 'لن يتم نشر بريدك الإلكتروني للعامة. الحقول الإلزامية محددة بـ *'}
-                  </p>
-
-                  {commentSent ? (
-                    <div className="p-4 rounded-xl bg-[#033F2D] text-white flex items-center gap-2 text-sm font-semibold">
-                      <CheckCircle2 className="w-5 h-5 text-[#C7F268]" />
-                      <span>
-                        {locale === 'en'
-                          ? 'Thank you! Your comment has been received.'
-                          : 'شكراً لك! تم استلام تعليقك وبانتظار المراجعة.'}
-                      </span>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleComment} className="space-y-4">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input
-                          type="text"
-                          required
-                          placeholder={locale === 'en' ? 'Full Name *' : 'الاسم الكريم *'}
-                          className={`px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white outline-none focus:border-[#033F2D] ${
-                            isRTL ? 'text-right' : 'text-left'
-                          }`}
-                        />
-                        <input
-                          type="email"
-                          required
-                          placeholder={locale === 'en' ? 'Email Address *' : 'البريد الإلكتروني *'}
-                          className="px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white outline-none focus:border-[#033F2D] text-left"
-                          dir="ltr"
-                        />
-                      </div>
-                      <textarea
-                        rows={4}
-                        required
-                        placeholder={locale === 'en' ? 'Write your comment or question here... *' : 'اكتب تعليقك أو سؤالك هنا... *'}
-                        className={`w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white outline-none focus:border-[#033F2D] resize-none ${
-                          isRTL ? 'text-right' : 'text-left'
-                        }`}
-                      />
-                      <button
-                        type="submit"
-                        className="bg-[#033F2D] hover:bg-[#022A1E] text-white py-3 px-6 text-sm font-bold rounded-xl cursor-pointer transition-colors"
-                      >
-                        {locale === 'en' ? 'Submit Comment' : 'إرسال التعليق'}
-                      </button>
-                    </form>
-                  )}
-                </div>
+                <ArticleComments key={post.slug} slug={post.slug} en={locale==='en'}/>
               </div>
 
               {/* Sidebar (4 cols) */}

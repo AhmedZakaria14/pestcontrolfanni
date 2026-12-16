@@ -10,6 +10,7 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import { BLOG_POSTS } from '@/lib/siteData';
 import { origin, seo } from '@/lib/seo';
+import ArticleComments from '@/components/ArticleComments';
 import LegacyPost from './LegacyPost';
 import art from './illustrations.json';
 import css from './guide.module.css';
@@ -33,20 +34,28 @@ function paragraph(text:string) {
 export default async function Page({params}:Props) {
   const p = find((await params).slug);
   const media = art[p.slug as keyof typeof art];
-  if(!media) return <LegacyPost params={params}/>;
-  const body = readFileSync(join(process.cwd(),'content','guides',p.slug+'.txt'),'utf8').trim();
+  const legacyDates:Record<string,string> = {
+    'kitchen-cockroaches-elimination-guide':'2026-01-15',
+    'bed-bugs-early-signs-summer':'2026-01-20',
+    'termite-early-warning-signs-egypt':'2026-01-28',
+  };
+  const body = media ? readFileSync(join(process.cwd(),'content','guides',p.slug+'.txt'),'utf8').trim() : p.content;
   const [lead,...sections] = body.split(/^## /m).map(block=>block.trim().split(/\n+/));
   const url = origin+'/blog/'+p.slug;
-  const images = [p.image, media.second];
+  const images = media ? [p.image, media.second] : [p.image];
   const publisher = {'@id':origin+'/#localbusiness'};
   const graph = [
-    {'@type':'BlogPosting', headline:p.title, description:p.excerpt, inLanguage:'ar-EG',
-      mainEntityOfPage:url, url, image:images.map(src=>origin+src), datePublished:'2026-12-16',
+    {'@type':'BlogPosting', '@id':url+'#article',isPartOf:{'@id':origin+'/blog#blog'},headline:p.title, description:p.excerpt, inLanguage:'ar-EG',
+      mainEntityOfPage:url, url, image:images.map(src=>new URL(src,origin).href), datePublished:media?'2026-12-16':legacyDates[p.slug],
       author:publisher,publisher,keywords:p.tags,articleSection:p.category,
       wordCount:body.replace(/^## .*$/gm,'').trim().split(/\s+/).length},
     {'@type':'BreadcrumbList',itemListElement:['الرئيسية','المدونة',p.title].map((name,i)=>({
       '@type':'ListItem',position:i+1,name,item:[origin+'/',origin+'/blog',url][i]}))}
   ];
+  if (!media) return <>
+    <JsonLd data={{'@context':'https://schema.org','@graph':graph}}/>
+    <LegacyPost params={params}/>
+  </>;
   return <>
     <Header/>
     <JsonLd data={{'@context':'https://schema.org','@graph':graph}}/>
@@ -85,6 +94,7 @@ export default async function Page({params}:Props) {
           <div className={css.cta}>تحتاج معاينة في الشيخ زايد أو القاهرة الجديدة؟ <Link href="/contact-us">تواصل مع الفريق</Link></div>
         </article>
       </div>
+      <ArticleComments key={p.slug} slug={p.slug}/>
       <LocalLinks guide={p.slug} />
       <RelatedPosts posts={BLOG_POSTS} slug={p.slug}/>
       </main>

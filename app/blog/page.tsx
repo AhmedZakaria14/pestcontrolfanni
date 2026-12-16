@@ -5,6 +5,8 @@ import { topics } from '@/lib/blogTopics';
 import ServiceAreas from '@/components/ServiceAreas';
 import Image from 'next/image';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
+import { origin } from '@/lib/seo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
@@ -25,6 +27,15 @@ export default function BlogListPage() {
       }`}
       dir={dir}
     >
+      <JsonLd data={{
+        '@context':'https://schema.org','@type':'Blog','@id':origin+'/blog#blog',
+        url:origin+'/blog',name:t.navBlog,inLanguage:isRTL?'ar-EG':'en',
+        publisher:{'@id':origin+'/#localbusiness'},isPartOf:{'@id':origin+'/#website'},
+        blogPost:siteData.blogPosts.map(post=>({
+          '@type':'BlogPosting','@id':origin+'/blog/'+post.slug+'#article',
+          headline:post.title,url:origin+'/blog/'+post.slug,
+        })),
+      }}/>
       <Header />
 
       <main className="flex-1">

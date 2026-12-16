@@ -80,7 +80,12 @@ export default function RootLayout({
 }) {
   const localBusinessSchema = {
     '@context': 'https://schema.org',
-    ...getLocalBusinessObject('ar'),
+    '@graph': [
+      getLocalBusinessObject('ar'),
+      { '@type':'WebSite', '@id':siteUrl+'/#website', url:siteUrl+'/',
+        name:'المركز الفني المتخصص لمكافحة الحشرات والقوارض',
+        publisher:{'@id':siteUrl+'/#localbusiness'}, inLanguage:['ar-EG','en'] },
+    ],
   };
 
   return (
