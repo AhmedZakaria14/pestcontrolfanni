@@ -39,7 +39,7 @@ async function cleanAndTest() {
   const testBooking = {
     id: testId,
     name: 'حجز تجريبي',
-    phone: '01000989063',
+    phone: '01000989064',
     service: 'حجز فحص ومكافحة شاملة',
     area: 'القاهرة الجديدة',
     notes: 'تجربة حقيقية',

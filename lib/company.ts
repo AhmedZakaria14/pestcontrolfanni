@@ -7,8 +7,6 @@ export interface CompanyInfo {
   countryArabic: string;
   phonePrimary: string;
   phonePrimaryRaw: string;
-  phoneSecondary: string;
-  phoneSecondaryRaw: string;
   whatsapp: string;
   whatsappNumber: string;
   whatsappUrl: string;
@@ -24,12 +22,10 @@ export const COMPANY_AR: CompanyInfo = {
     'حلول متخصصة لمكافحة الحشرات والقوارض في المنازل والفلل والمنشآت داخل جمهورية مصر العربية، مع الاهتمام بفحص المشكلة واختيار طريقة المكافحة الآمنة والفعالة لكل حالة.',
   country: 'مصر',
   countryArabic: 'جمهورية مصر العربية',
-  phonePrimary: '01000989063',
-  phonePrimaryRaw: 'tel:01000989063',
-  phoneSecondary: '01000989064',
-  phoneSecondaryRaw: 'tel:01000989064',
+  phonePrimary: '01000989064',
+  phonePrimaryRaw: 'tel:01000989064',
   whatsapp: '01033314613',
-  whatsappNumber: '201000989063',
+  whatsappNumber: '201033314613',
   whatsappUrl: 'https://wa.me/201033314613',
   workingHours: 'خدمة متواصلة يومياً لتلقي طلبات الحجز والمكافحة',
   coverage: 'تغطية شاملة للقاهرة الكبرى والجيزة ومحافظات جمهورية مصر العربية',
@@ -43,12 +39,10 @@ export const COMPANY_EN: CompanyInfo = {
     'Specialized pest and rodent control solutions for homes, villas, and commercial facilities across Egypt, with thorough technical inspection and safe, odorless treatment tailored to every case.',
   country: 'Egypt',
   countryArabic: 'Arab Republic of Egypt',
-  phonePrimary: '01000989063',
-  phonePrimaryRaw: 'tel:01000989063',
-  phoneSecondary: '01000989064',
-  phoneSecondaryRaw: 'tel:01000989064',
+  phonePrimary: '01000989064',
+  phonePrimaryRaw: 'tel:01000989064',
   whatsapp: '01033314613',
-  whatsappNumber: '201000989063',
+  whatsappNumber: '201033314613',
   whatsappUrl: 'https://wa.me/201033314613',
   workingHours: 'Daily 24/7 service for booking & pest control requests',
   coverage: 'Full coverage across Greater Cairo, Giza, and all governorates of Egypt',

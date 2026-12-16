@@ -101,13 +101,6 @@ export default function ContactUsPage() {
                   >
                     {company.phonePrimary}
                   </a>
-                  <a
-                    href={company.phoneSecondaryRaw}
-                    dir="ltr"
-                    className="text-sm font-bold text-[#033F2D]/80 hover:underline block"
-                  >
-                    {locale === 'en' ? 'Secondary:' : 'خط إضافي:'} {company.phoneSecondary}
-                  </a>
                 </div>
               </div>
 

@@ -87,9 +87,6 @@ export default function Footer() {
               >
                 {company.phonePrimary}
               </span>
-              <span className="block text-xs text-white/70 mt-0.5" dir="ltr">
-                {locale === 'en' ? 'Or:' : 'أو:'} {company.phoneSecondary}
-              </span>
             </div>
           </a>
 

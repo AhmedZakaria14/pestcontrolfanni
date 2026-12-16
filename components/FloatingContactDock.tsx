@@ -184,7 +184,7 @@ function ContactDock() {
                       <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/10 text-xs">
                         <span className="font-bold text-[#C7F268] flex items-center gap-1.5 text-[11px]">
                           <Phone className="w-3.5 h-3.5" />
-                          <span>{locale === 'en' ? 'Direct Phone Lines' : 'خطوط الاتصال المباشر'}</span>
+                          <span>{locale === 'en' ? 'Direct Phone' : 'الاتصال المباشر'}</span>
                         </span>
                         <button
                           onClick={() => setShowCallMenu(false)}
@@ -199,7 +199,7 @@ function ContactDock() {
                         <div className="flex items-center justify-between p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
                           <div>
                             <span className="text-[10px] text-[#C7F268] block font-bold">
-                              {locale === 'en' ? 'Line 1 (Primary)' : 'الخط الرئيسي الأول'}
+                              {locale === 'en' ? 'Phone number' : 'رقم الهاتف'}
                             </span>
                             <a
                               href={company.phonePrimaryRaw}
@@ -223,42 +223,6 @@ function ContactDock() {
                             </button>
                             <a
                               href={company.phonePrimaryRaw}
-                              className="p-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition-colors"
-                              title={locale === 'en' ? 'Call now' : 'اتصال الآن'}
-                            >
-                              <Phone className="w-3 h-3" />
-                            </a>
-                          </div>
-                        </div>
-
-                        {/* الخط الثاني */}
-                        <div className="flex items-center justify-between p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
-                          <div>
-                            <span className="text-[10px] text-white/60 block font-bold">
-                              {locale === 'en' ? 'Line 2 (Secondary)' : 'الخط البديل الثاني'}
-                            </span>
-                            <a
-                              href={company.phoneSecondaryRaw}
-                              className="text-xs font-black text-white hover:text-[#C7F268] transition-colors"
-                              dir="ltr"
-                            >
-                              {company.phoneSecondary}
-                            </a>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <button
-                              onClick={() => copyPhoneNumber(company.phoneSecondary, 2)}
-                              title={locale === 'en' ? 'Copy' : 'نسخ'}
-                              className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-xs transition-colors"
-                            >
-                              {copiedIndex === 2 ? (
-                                <Check className="w-3 h-3 text-emerald-400" />
-                              ) : (
-                                <Copy className="w-3 h-3" />
-                              )}
-                            </button>
-                            <a
-                              href={company.phoneSecondaryRaw}
                               className="p-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold transition-colors"
                               title={locale === 'en' ? 'Call now' : 'اتصال الآن'}
                             >
