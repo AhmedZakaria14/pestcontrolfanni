@@ -1,3 +1,4 @@
+import { guides } from './guides';
 import { company, COMPANY_EN } from './company';
 import { COMPANY_IMAGES, CLASSIC_IMAGES, PEST_IMAGES } from './media';
 
@@ -735,6 +736,7 @@ export const TEAM_MEMBERS_EN: TeamMember[] = [
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...guides,
   {
     id: '1',
     slug: 'kitchen-cockroaches-elimination-guide',

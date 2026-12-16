@@ -1,0 +1,62 @@
+{
+  "bed-bug-control": {
+    "alt": "حشرة بق الفراش عن قرب",
+    "second": "/images/pests/mosquito.jpg",
+    "caption": "الناموس من الأسباب الأخرى للدغات الليلية. ابحث عن دليل على السرير قبل التشخيص.",
+    "source": "https://www.epa.gov/bedbugs/controlling-bed-bugs-using-integrated-pest-management-ipm"
+  },
+  "kitchen-cockroach-prevention": {
+    "alt": "الصرصور الألماني الذي قد يختبئ في شقوق المطبخ",
+    "second": "/images/pests/pantry-beetle.jpg",
+    "caption": "وجود حشرات صغيرة داخل العبوات قد يشير إلى خنافس المخازن. تحقق من النوع قبل اختيار المكافحة.",
+    "source": "https://ipm.ucanr.edu/home-and-landscape/cockroaches/"
+  },
+  "gecko-prevention": {
+    "alt": "البرص المنزلي وتفاصيل أصابعه",
+    "second": "/assets/company/img5_1_16_20.jpg",
+    "caption": "افحص جوانب المدخل وأسفل الباب قبل حلول المساء.",
+    "source": "https://blogs.ifas.ufl.edu/lakeco/2024/01/30/managing-house-geckos/"
+  },
+  "cairo-giza-pest-company": {
+    "alt": "فني مكافحة في محيط فيلا سكنية",
+    "second": "/images/pests/bed-bug.jpg",
+    "caption": "عند الاشتباه في البق اسأل عن فحص الأثاث والمنسوجات ضمن عرض المعاينة.",
+    "source": "https://www.epa.gov/safepestcontrol/tips-selecting-pest-control-service"
+  },
+  "rodent-control-home": {
+    "alt": "فأر منزلي عن قرب",
+    "second": "/assets/company/img5_1_16_20.jpg",
+    "caption": "فحص عتبة المدخل خطوة ضمن مراجعة منافذ القوارض.",
+    "source": "https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html"
+  },
+  "ants-in-house": {
+    "alt": "نملة سوداء عن قرب",
+    "second": "/assets/company/img6_1_16_21.jpg",
+    "caption": "راجع النباتات الملامسة للبيت إذا امتد مسار النمل إلى الشباك.",
+    "source": "https://ipm.ucanr.edu/home-and-landscape/ant-management-in-gardens-and-landscapes/"
+  },
+  "mosquito-control": {
+    "alt": "بعوضة بالغة عن قرب",
+    "second": "/assets/company/img4_1_16_21_1.jpg",
+    "caption": "تفقد الأوعية والأغطية حول المسبح بحثًا عن تجمعات ماء صغيرة.",
+    "source": "https://www.cdc.gov/mosquitoes/mosquito-control/mosquito-control-at-home.html"
+  },
+  "termite-warning-signs": {
+    "alt": "تفاصيل النمل الأبيض عن قرب",
+    "second": "/images/pests/wood-borer.jpg",
+    "caption": "حشرات حفر الخشب قد تترك ثقوبًا أيضًا. اطلب تحديد الآفة قبل تغيير الباب.",
+    "source": "https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them"
+  },
+  "villa-garden-pest-control": {
+    "alt": "أعمال مكافحة في حديقة منزلية",
+    "second": "/images/pests/black-ant.jpg",
+    "caption": "تتبّع اتجاه النمل عند حواف الزراعة القريبة من المدخل.",
+    "source": "https://ipm.ucanr.edu/home-and-landscape/quick-tips-library/"
+  },
+  "choose-pest-control-company": {
+    "alt": "فني خلال زيارة منزلية",
+    "second": "/images/pests/cockroach-german.jpg",
+    "caption": "في حالة الصرصور الألماني اسأل عن طريقة قياس النشاط بعد الزيارة.",
+    "source": "https://www.epa.gov/safepestcontrol/tips-selecting-pest-control-service"
+  }
+}
