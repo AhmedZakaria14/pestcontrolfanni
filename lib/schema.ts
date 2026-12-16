@@ -1,3 +1,4 @@
+import { origin } from './seo';
 import { COMPANY_AR, COMPANY_EN, getCompanyByLocale } from './company';
 import { COMPANY_IMAGES } from './media';
 import {
@@ -17,7 +18,7 @@ export function getLocalBusinessObject(locale: 'ar' | 'en' = 'ar') {
 
   return {
     '@type': 'LocalBusiness',
-    '@id': '#localbusiness',
+    '@id': origin + '/#localbusiness',
     name: currentCompany.name,
     alternateName: [
       currentCompany.shortName,
@@ -53,6 +54,8 @@ export function getLocalBusinessObject(locale: 'ar' | 'en' = 'ar') {
       addressRegion: isEn ? 'Arab Republic of Egypt (Greater Cairo & Giza)' : COMPANY_AR.countryArabic,
     },
     areaServed: [
+      { '@type': 'City', name: 'الشيخ زايد', alternateName: 'Sheikh Zayed City' },
+      { '@type': 'City', name: 'القاهرة الجديدة', alternateName: 'New Cairo' },
       {
         '@type': 'Country',
         name: isEn ? 'Egypt' : COMPANY_AR.countryArabic,
@@ -114,6 +117,8 @@ export function getServiceObject(service: ServiceItem, locale: 'ar' | 'en' = 'ar
     image: primary.image,
     provider: getLocalBusinessObject(locale),
     areaServed: [
+      { '@type': 'City', name: 'الشيخ زايد', alternateName: 'Sheikh Zayed City' },
+      { '@type': 'City', name: 'القاهرة الجديدة', alternateName: 'New Cairo' },
       {
         '@type': 'Country',
         name: isEn ? 'Egypt' : COMPANY_AR.countryArabic,

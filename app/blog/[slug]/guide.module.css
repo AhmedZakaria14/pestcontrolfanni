@@ -1,0 +1,27 @@
+.page{color:#243d35;background:white;overflow-wrap:anywhere}
+.hero{padding:clamp(32px,6vw,76px) 5%;background:#033f2d;color:#fff;text-align:center;line-height:2}
+.hero nav{color:#c7f268;font-weight:700}
+.hero h1{max-width:940px;margin:20px auto;font-size:clamp(26px,4vw,46px);font-weight:900;line-height:1.6;color:white}
+.grid{width:min(1130px,92%);margin:48px auto 100px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:6%;align-items:start}
+.grid aside,.grid h2{scroll-margin-top:170px}
+.grid aside{position:sticky;top:155px;max-height:calc(100dvh - 180px);overflow:auto;background:#f4f8f2;border-radius:18px;padding:22px;font-size:15px;line-height:1.8}
+.grid strong,.answer b{display:block;color:#033f2d;font-weight:900;font-size:19px;margin-bottom:8px}
+.grid aside a{display:block;padding:9px 0;border-top:1px solid #dae6db}
+.grid aside a:hover{color:#057244;text-decoration:underline}
+.grid article{font-size:clamp(17px,1.5vw,19px);line-height:2.1}
+.grid h2{font-weight:900;font-size:clamp(22px,2vw,28px);line-height:1.65;margin:42px 0 18px;color:#033f2d}
+.grid p{margin:0 0 1em}
+.grid article a{font-weight:700;color:#076549;text-decoration:underline;text-underline-offset:5px}
+.answer,.cta{padding:22px;background:#f3f8ed;border-inline-start:5px solid #9bcf3e;border-radius:14px;margin-bottom:30px}
+.answer span{display:inline-block;margin:12px 0 0 8px;padding:3px 12px;background:white;font-size:14px;border-radius:16px}
+.grid figure{margin:28px 0;background:#edf3ef;border-radius:20px;overflow:hidden}
+.grid figure div{position:relative;height:clamp(220px,47vw,420px)}
+.grid figcaption{padding:14px 18px;font-size:15px;line-height:1.8}
+.grid .cta{background:#033f2d;color:white;margin-top:36px}
+.grid .cta a{color:#c7f268}
+.back{display:none}
+@media(max-width:960px){
+.grid{display:block;margin-top:22px}
+.grid aside{position:static;max-height:none;margin-bottom:24px}
+.back{display:block;font-size:14px;margin-bottom:18px}
+}

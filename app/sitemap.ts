@@ -1,14 +1,16 @@
 import { MetadataRoute } from 'next';
-import { SERVICES_DATA, PROJECTS_DATA, BLOG_POSTS } from '@/lib/siteData';
+import { SERVICES_DATA, PROJECTS_DATA, TEAM_MEMBERS, BLOG_POSTS } from '@/lib/siteData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://centerpestcontrol.com';
-  const lastModified = new Date();
+
 
   // Static routes
   const staticRoutes = [
     '',
     '/about-us',
+    '/our-team',
+    ...TEAM_MEMBERS.map(member => '/our-team/' + member.slug),
     '/services',
     '/pest-identifier',
     '/warranty-verify',
@@ -24,7 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/terms-conditions',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified,
     changeFrequency: 'weekly' as const,
     priority: route === '' ? 1.0 : 0.8,
   }));
@@ -32,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic service routes
   const serviceRoutes = SERVICES_DATA.map((srv) => ({
     url: `${baseUrl}/services/${srv.slug}`,
-    lastModified,
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));
@@ -40,7 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic project routes
   const projectRoutes = PROJECTS_DATA.map((proj) => ({
     url: `${baseUrl}/projects/${proj.slug}`,
-    lastModified,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
@@ -48,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic blog routes
   const blogRoutes = BLOG_POSTS.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified,
+    images: [new URL(post.image, baseUrl).href],
     changeFrequency: 'weekly' as const,
     priority: 0.8,
   }));
