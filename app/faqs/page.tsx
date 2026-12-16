@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import JsonLd from '@/components/JsonLd';
+import { getFaqPageSchema } from '@/lib/schema';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
@@ -50,6 +52,7 @@ export default function FaqsPage() {
       }`}
       dir={dir}
     >
+      <JsonLd data={getFaqPageSchema(locale)} />
       <Header />
 
       <main className="flex-1">

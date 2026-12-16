@@ -30,6 +30,7 @@ import {
 import Logo from '@/components/Logo';
 import { useLanguage } from '@/lib/i18n';
 import type { Booking, Warranty } from '@/lib/pest-data';
+import CommentAdmin from '@/components/CommentAdmin';
 import { supabase } from '@/lib/supabase';
 
 export default function AdminDashboardPage() {
@@ -48,7 +49,7 @@ export default function AdminDashboardPage() {
   const [loginError, setLoginError] = useState('');
 
   // Tab State
-  const [activeTab, setActiveTab] = useState<'bookings' | 'warranties'>('bookings');
+  const [activeTab, setActiveTab] = useState<'bookings' | 'warranties' | 'comments'>('bookings');
 
   // Bookings Data & Filter
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -517,7 +518,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Tab Selector */}
-        <div className="grid grid-cols-2 gap-2 border-b border-gray-200 pb-3 sm:flex">
+        <div className="grid grid-cols-2 gap-2 border-b border-gray-200 pb-3 sm:flex sm:flex-wrap">
           <button
             onClick={() => setActiveTab('bookings')}
             className={`min-h-11 px-2 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer ${
@@ -541,7 +542,12 @@ export default function AdminDashboardPage() {
             <ShieldCheck className="w-4 h-4" />
             <span>إدارة أكواد الضمان الإلكتروني ({warranties.length})</span>
           </button>
+          <button onClick={()=>setActiveTab('comments')}
+            className={`col-span-2 min-h-11 px-5 rounded-xl font-bold text-sm ${activeTab==='comments'?'bg-[#033F2D] text-[#C7F268]':'bg-white text-[#484C44]'}`}>
+            تعليقات المدونة
+          </button>
         </div>
+        {activeTab==='comments' && <CommentAdmin/>}
 
         {/* TAB 1: BOOKING REQUESTS */}
         {activeTab === 'bookings' && (

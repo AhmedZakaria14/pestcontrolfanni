@@ -30,29 +30,24 @@ export function getLocalBusinessObject(locale: 'ar' | 'en' = 'ar') {
     inLanguage: ['ar-EG', 'en'],
     image: COMPANY_IMAGES.logo,
     logo: COMPANY_IMAGES.logo,
-    telephone: currentCompany.phonePrimary,
+    telephone: '+2'+currentCompany.phonePrimary,
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        telephone: currentCompany.phonePrimary,
+        telephone: '+2'+currentCompany.phonePrimary,
         contactType: 'customer service',
         areaServed: 'EG',
         availableLanguage: ['ar', 'en'],
       },
       {
         '@type': 'ContactPoint',
-        telephone: currentCompany.whatsapp,
+        telephone: '+'+currentCompany.whatsappNumber,
         contactType: 'customer support',
         url: currentCompany.whatsappUrl,
         areaServed: 'EG',
         availableLanguage: ['ar', 'en'],
       },
     ],
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'EG',
-      addressRegion: isEn ? 'Arab Republic of Egypt (Greater Cairo & Giza)' : COMPANY_AR.countryArabic,
-    },
     areaServed: [
       { '@type': 'City', name: 'الشيخ زايد', alternateName: 'Sheikh Zayed City' },
       { '@type': 'City', name: 'القاهرة الجديدة', alternateName: 'New Cairo' },
@@ -72,24 +67,7 @@ export function getLocalBusinessObject(locale: 'ar' | 'en' = 'ar') {
         alternateName: isEn ? 'الجيزة' : 'Giza',
       },
     ],
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday',
-        'Sunday',
-      ],
-      opens: '00:00',
-      closes: '23:59',
-    },
-    sameAs: [
-      currentCompany.whatsappUrl,
-      'https://www.facebook.com/share/r/1ESucCbJEJ/',
-    ],
+    url: origin + '/',
   };
 }
 
@@ -103,7 +81,8 @@ export function getServiceObject(service: ServiceItem, locale: 'ar' | 'en' = 'ar
 
   return {
     '@type': 'Service',
-    '@id': `#service-${service.slug}`,
+    '@id': origin+'/services/'+service.slug+'#service',
+    url: origin+'/services/'+service.slug,
     name: primary.title,
     alternateName: [
       primary.subtitle,
@@ -114,8 +93,8 @@ export function getServiceObject(service: ServiceItem, locale: 'ar' | 'en' = 'ar
       : primary.longDescription || primary.description,
     inLanguage: ['ar-EG', 'en'],
     serviceType: primary.title,
-    image: primary.image,
-    provider: getLocalBusinessObject(locale),
+    image: new URL(primary.image,origin).href,
+    provider: { '@id': origin + '/#localbusiness' },
     areaServed: [
       { '@type': 'City', name: 'الشيخ زايد', alternateName: 'Sheikh Zayed City' },
       { '@type': 'City', name: 'القاهرة الجديدة', alternateName: 'New Cairo' },
@@ -136,7 +115,7 @@ export function getServiceObject(service: ServiceItem, locale: 'ar' | 'en' = 'ar
       '@type': 'ServiceChannel',
       servicePhone: {
         '@type': 'ContactPoint',
-        telephone: COMPANY_AR.phonePrimary,
+        telephone: '+2'+COMPANY_AR.phonePrimary,
         contactType: 'customer service',
         availableLanguage: ['ar', 'en'],
       },
@@ -158,20 +137,21 @@ export function getServiceObject(service: ServiceItem, locale: 'ar' | 'en' = 'ar
 
 export function getLocalBusinessWithServicesSchema(locale: 'ar' | 'en' = 'ar') {
   const isEn = locale === 'en';
-  const localBusiness = getLocalBusinessObject(locale);
   const activeServices = isEn ? SERVICES_DATA_EN : SERVICES_DATA;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        ...localBusiness,
+        '@id': origin + '/#localbusiness',
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: isEn
             ? 'Specialized Pest & Rodent Control Services in Egypt'
             : 'خدمات مكافحة الحشرات والقوارض المتخصصة في مصر',
-          itemListElement: activeServices.map((service) => getServiceObject(service, locale)),
+          itemListElement: activeServices.map(service => ({
+            '@type':'Offer',itemOffered:{'@id':origin+'/services/'+service.slug+'#service'},
+          })),
         },
       },
       ...activeServices.map((service) => getServiceObject(service, locale)),
@@ -184,7 +164,6 @@ export function getSingleServicePageSchema(service: ServiceItem, locale: 'ar' | 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      getLocalBusinessObject(locale),
       getServiceObject(service, locale),
       {
         '@type': 'BreadcrumbList',
@@ -193,19 +172,19 @@ export function getSingleServicePageSchema(service: ServiceItem, locale: 'ar' | 
             '@type': 'ListItem',
             position: 1,
             name: isEn ? 'Home' : 'الرئيسية',
-            item: '/',
+            item: origin+'/',
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: isEn ? 'Pest Control Services' : 'خدمات المكافحة',
-            item: '/services',
+            item: origin+'/services',
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: service.title,
-            item: `/services/${service.slug}`,
+            item: origin+`/services/${service.slug}`,
           },
         ],
       },
@@ -220,15 +199,14 @@ export function getPricingPageSchema(locale: 'ar' | 'en' = 'ar') {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      getLocalBusinessObject(locale),
       ...plans.map((plan) => ({
         '@type': 'Service',
-        '@id': `#pricing-service-${plan.id}`,
+        '@id': origin+`/pricing-plan#pricing-service-${plan.id}`,
         name: plan.name,
         serviceType: plan.type,
         description: plan.description,
         inLanguage: ['ar-EG', 'en'],
-        provider: getLocalBusinessObject(locale),
+        provider: { '@id': origin + '/#localbusiness' },
         areaServed: {
           '@type': 'Country',
           name: isEn ? 'Egypt' : COMPANY_AR.countryArabic,
@@ -259,10 +237,9 @@ export function getPestIdentifierServiceSchema(locale: 'ar' | 'en' = 'ar') {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      getLocalBusinessObject(locale),
       {
         '@type': 'Service',
-        '@id': '#service-pest-identifier',
+        '@id': origin+'/pest-identifier#service',
         name: isEn
           ? 'Smart Pest Identifier & Technical Inspection Tool'
           : 'أداة التشخيص والتعرف الذكي على الحشرات والمعاينة الفنية',
@@ -274,7 +251,7 @@ export function getPestIdentifierServiceSchema(locale: 'ar' | 'en' = 'ar') {
           : 'فحص وتشخيص الإصابات الحشرية ومكافحة الآفات',
         description: isEn ? COMPANY_EN.description : COMPANY_AR.description,
         inLanguage: ['ar-EG', 'en'],
-        provider: getLocalBusinessObject(locale),
+        provider: { '@id': origin + '/#localbusiness' },
         areaServed: {
           '@type': 'Country',
           name: isEn ? 'Egypt' : COMPANY_AR.countryArabic,
@@ -290,10 +267,10 @@ export function getFaqPageSchema(locale: 'ar' | 'en' = 'ar') {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      getLocalBusinessObject(locale),
       {
         '@type': 'FAQPage',
-        '@id': '#faq-page',
+        '@id': origin+'/faqs#faq-page',
+        url: origin+'/faqs',
         inLanguage: ['ar-EG', 'en'],
         mainEntity: faqs.map((faq) => ({
           '@type': 'Question',
