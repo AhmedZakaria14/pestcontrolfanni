@@ -159,6 +159,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="hover:text-[#C7F268]">
+                  {t.navBlog}
+                </Link>
+              </li>
+              <li>
                 <Link href="/areas/sheikh-zayed" className="hover:text-[#C7F268]">
                   {locale === 'en' ? 'Sheikh Zayed' : 'مكافحة حشرات الشيخ زايد'}
                 </Link>

@@ -4,6 +4,7 @@ import { use, useState } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import RelatedPosts from '@/components/RelatedPosts';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
@@ -215,7 +216,7 @@ export default function BlogPostDetailPage({
                     {locale === 'en' ? 'Recent Articles' : 'أحدث المقالات'}
                   </h4>
                   <div className="space-y-4">
-                    {siteData.blogPosts.map((bp) => (
+                    {siteData.blogPosts.filter(bp=>bp.slug!==post.slug).slice(0,3).map((bp) => (
                       <Link
                         key={bp.id}
                         href={`/blog/${bp.slug}`}
@@ -268,6 +269,7 @@ export default function BlogPostDetailPage({
             </div>
           </div>
         </div>
+      <RelatedPosts posts={siteData.blogPosts} slug={post.slug} en={locale==='en'}/>
       </main>
 
       <Footer />

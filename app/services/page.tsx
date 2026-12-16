@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import ServiceAreas from '@/components/ServiceAreas';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
@@ -32,6 +33,7 @@ export default function ServicesPage() {
 
         {/* Services Grid */}
         <ServicesSection />
+        <ServiceAreas en={locale === 'en'} />
 
         {/* Pest Identifier Tool Teaser */}
         <PestIdentifierTeaser />

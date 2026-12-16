@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import ServiceAreas from '@/components/ServiceAreas';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/home2/HeroSection';
@@ -52,6 +53,7 @@ export default function HomePage() {
 
         {/* Services */}
         <ServicesSection />
+        <ServiceAreas en={locale === 'en'} />
 
         {/* Pest Identifier Interactive Diagnostic Teaser */}
         <PestIdentifierTeaser />

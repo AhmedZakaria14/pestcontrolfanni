@@ -72,14 +72,14 @@ export default function Header() {
         </div>
 
         {/* Main Classic Navbar Container */}
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-[1536px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
           <Link href="/" className="inline-flex items-center shrink-0" aria-label={company.name}>
-            <Logo variant="light" />
+            <Logo variant="light" className="max-w-[135px] min-[420px]:max-w-none xl:max-w-[215px] 2xl:max-w-none [&>div:last-child>span:last-child]:max-[420px]:hidden" />
           </Link>
 
           {/* Classic Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-bold text-white">
+          <nav className="hidden xl:flex items-center gap-3 2xl:gap-4 text-[13px] 2xl:text-sm whitespace-nowrap font-bold text-white">
             <Link
               href="/"
               className={`transition-colors py-1 border-b-2 ${
@@ -184,6 +184,17 @@ export default function Header() {
             </Link>
 
             <Link
+              href="/blog"
+              className={`transition-colors py-1 border-b-2 ${
+                pathname.startsWith('/blog')
+                  ? 'text-[#C7F268] border-[#C7F268]'
+                  : 'border-transparent text-white/90 hover:text-[#C7F268]'
+              }`}
+            >
+              {t.navBlog}
+            </Link>
+
+            <Link
               href="/contact-us"
               className={`transition-colors py-1 border-b-2 ${
                 pathname === '/contact-us'
@@ -201,7 +212,7 @@ export default function Header() {
               href={company.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="hidden xl:inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white py-2 px-3.5 rounded-xl text-xs font-bold transition-colors shadow-md"
+              className="hidden 2xl:inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white py-2 px-3.5 rounded-xl text-xs font-bold transition-colors shadow-md"
               title={t.headerWhatsappBtn}
             >
               <MessageCircle className="w-4 h-4" />
@@ -219,7 +230,7 @@ export default function Header() {
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setDrawerOpen(true)}
-              className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 hover:bg-[#C7F268] hover:text-[#033F2D] text-white flex items-center justify-center transition-colors cursor-pointer border border-white/10 shrink-0"
+              className="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 hover:bg-[#C7F268] hover:text-[#033F2D] text-white flex items-center justify-center transition-colors cursor-pointer border border-white/10 shrink-0"
               aria-label={t.headerMenuAria}
             >
               <Menu className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
