@@ -102,6 +102,7 @@ export default function WhyChooseUs() {
                       src={COMPANY_IMAGES.precisionGelInjection}
                       alt={locale === 'en' ? 'Precision gel application' : 'فحص ونشر الجل النقطي'}
                       fill
+                      sizes="(max-width: 540px) 45vw, 265px"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       referrerPolicy="no-referrer"
                     />
@@ -134,6 +135,7 @@ export default function WhyChooseUs() {
                       src={COMPANY_IMAGES.outdoorSpraying}
                       alt={locale === 'en' ? 'Field treatment equipment' : 'معدات المعاملة الخارجية'}
                       fill
+                      sizes="(max-width: 540px) 45vw, 265px"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       referrerPolicy="no-referrer"
                     />

@@ -66,6 +66,7 @@ export default function ImageGalleryPage() {
                     src={item.image}
                     alt={item.title}
                     fill
+                    sizes="(max-width: 767px) 94vw, (max-width: 1023px) 46vw, (max-width: 1280px) 31vw, 390px"
                     className="object-cover group-hover:scale-110 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
@@ -110,6 +111,7 @@ export default function ImageGalleryPage() {
                 src={lightboxItem.image}
                 alt={lightboxItem.title}
                 fill
+                sizes="(max-width: 1023px) 96vw, 1024px"
                 className="object-cover"
                 referrerPolicy="no-referrer"
               />

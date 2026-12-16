@@ -26,6 +26,7 @@ export default function Logo({
           src="https://res.cloudinary.com/uo5au5jj/image/upload/v1791594638/WhatsApp_Image_2026-09-23_at_1.14.29_AM.jpg"
           alt={locale === 'en' ? 'Technical Specialized Center Egypt' : 'المركز الفني المتخصص'}
           fill
+          sizes="44px"
           className="object-cover"
           referrerPolicy="no-referrer"
         />

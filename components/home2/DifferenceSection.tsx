@@ -39,6 +39,7 @@ export default function DifferenceSection() {
                       : 'فنيو وشهادات المركز الفني المتخصص'
                   }
                   fill
+                  sizes="(max-width: 1023px) 90vw, (max-width: 1280px) 48vw, 600px"
                   className="object-cover rounded-2xl"
                   referrerPolicy="no-referrer"
                 />

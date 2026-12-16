@@ -67,6 +67,7 @@ export default function BlogSection() {
                     src={post.image}
                     alt={post.title}
                     fill
+                    sizes="(max-width: 767px) 94vw, (max-width: 1023px) 46vw, (max-width: 1280px) 31vw, 390px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />

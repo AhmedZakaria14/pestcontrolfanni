@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Cairo } from 'next/font/google';
 import './globals.css';
-import Preloader from '@/components/Preloader';
 import MagicCursor from '@/components/MagicCursor';
 import BackToTop from '@/components/BackToTop';
 import ScrollProgress from '@/components/animations/ScrollProgress';
@@ -93,7 +92,6 @@ export default function RootLayout({
         <JsonLd id="schema-local-business-global" data={localBusinessSchema} />
         <LanguageProvider>
           <ScrollProgress />
-          <Preloader />
           <MagicCursor />
           {children}
           <BackToTop />

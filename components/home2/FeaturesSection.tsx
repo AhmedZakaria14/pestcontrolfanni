@@ -89,6 +89,7 @@ export default function FeaturesSection() {
                   src="/assets/company/img3_1_16_20_1.jpg"
                   alt={locale === 'en' ? 'Smart pest management features' : 'مزايا إدارة الآفات الذكية'}
                   fill
+                  sizes="(max-width: 1023px) 90vw, (max-width: 1280px) 48vw, 600px"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />

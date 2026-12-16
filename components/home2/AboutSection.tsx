@@ -41,6 +41,7 @@ export default function AboutSection() {
                       : 'فني المركز الفني المتخصص أثناء المعاينة'
                   }
                   fill
+                  sizes="(max-width: 1023px) 76vw, 470px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
@@ -64,6 +65,7 @@ export default function AboutSection() {
                       : 'مكافحة آمنة بدون روائح'
                   }
                   fill
+                  sizes="(max-width: 1023px) 56vw, 360px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
