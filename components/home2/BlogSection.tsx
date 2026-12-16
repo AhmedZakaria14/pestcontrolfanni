@@ -54,7 +54,7 @@ export default function BlogSection() {
           staggerDelay={0.15}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {siteData.blogPosts.slice(0, 3).map((post) => (
+          {siteData.blogPosts.slice(0, 6).map((post) => (
             <StaggerItem key={post.id} yOffset={35}>
               <article
                 className={`group bg-[#F6F8F5] rounded-3xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full ${

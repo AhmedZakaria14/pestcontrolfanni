@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import RelatedPosts from '@/components/RelatedPosts';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -79,14 +80,12 @@ export default async function Page({params}:Props) {
             <a href={media.source}>مرجع إرشادي باللغة الإنجليزية · {new URL(media.source).hostname}</a>
             <div>{p.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
           </div>
-          <h2>اقرأ أيضًا</h2>
-          {BLOG_POSTS.filter(other=>body.includes('/blog/'+other.slug+')')).slice(0,3).map(other=>
-            <p key={other.slug}><Link href={'/blog/'+other.slug}>{other.title}</Link></p>)}
           <Link href="/blog">كل أدلة المكافحة والوقاية</Link>
           <div className={css.cta}>تحتاج معاينة في الشيخ زايد أو القاهرة الجديدة؟ <Link href="/contact-us">تواصل مع الفريق</Link></div>
         </article>
       </div>
-    </main>
+    <RelatedPosts posts={BLOG_POSTS} slug={p.slug}/>
+      </main>
     <Footer/>
   </>;
 }

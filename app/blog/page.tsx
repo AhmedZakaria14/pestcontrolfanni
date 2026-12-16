@@ -1,5 +1,8 @@
 'use client';
 
+import { useState } from 'react';
+import { topics } from '@/lib/blogTopics';
+import ServiceAreas from '@/components/ServiceAreas';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -11,6 +14,10 @@ import { useLanguage } from '@/lib/i18n';
 export default function BlogListPage() {
   const { t, siteData, isRTL, locale, dir } = useLanguage();
 
+  const [selected,setSelected] = useState('');
+  const groups = topics.filter(topic=>siteData.blogPosts.some(post=>topic.includes(post.slug)));
+  const active = groups.find(topic=>topic[0]===selected);
+  const visible = siteData.blogPosts.filter(post=>!active || active.includes(post.slug));
   return (
     <div
       className={`min-h-screen flex flex-col bg-white ${
@@ -39,8 +46,19 @@ export default function BlogListPage() {
               </h2>
             </div>
 
+            <div role="group" aria-label={isRTL?'تصنيف المقالات':'Filter articles'} className="flex flex-wrap justify-center gap-2 mb-5">
+              {[[ '', 'All' ], ...groups].map(topic=>{
+                const pressed = topic[0]===(active?.[0] ?? '');
+                return <button type="button" key={topic[0]} aria-pressed={pressed}
+                  onClick={()=>setSelected(topic[0])}
+                  className={`cursor-pointer px-4 py-3 text-sm rounded-full font-bold ${pressed?'bg-[#033F2D] text-white':'bg-[#eff5e9] text-[#033F2D] hover:bg-[#C7F268]'}`}>
+                  {isRTL ? topic[0] || 'الكل' : topic[1]}
+                </button>;
+              })}
+            </div>
+            <p role="status" className="text-center mb-7">{isRTL?'عدد المقالات':'Articles'} · {visible.length}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {siteData.blogPosts.map((post) => (
+              {visible.map((post) => (
                 <article
                   key={post.id}
                   className={`group bg-[#F6F8F5] rounded-3xl overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${
@@ -114,6 +132,7 @@ export default function BlogListPage() {
             </div>
           </div>
         </div>
+        <ServiceAreas en={locale === 'en'} />
       </main>
 
       <Footer />
