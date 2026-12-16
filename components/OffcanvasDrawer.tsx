@@ -211,10 +211,6 @@ export default function OffcanvasDrawer({
               <a href={company.phonePrimaryRaw} dir="ltr" className="hover:text-[#C7F268] font-bold">
                 {company.phonePrimary}
               </a>
-              <span className="text-white/40">|</span>
-              <a href={company.phoneSecondaryRaw} dir="ltr" className="hover:text-[#C7F268]">
-                {company.phoneSecondary}
-              </a>
             </div>
             <div className="flex items-center gap-3">
               <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />

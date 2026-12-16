@@ -40,13 +40,6 @@ export function getLocalBusinessObject(locale: 'ar' | 'en' = 'ar') {
       },
       {
         '@type': 'ContactPoint',
-        telephone: currentCompany.phoneSecondary,
-        contactType: 'customer service',
-        areaServed: 'EG',
-        availableLanguage: ['ar', 'en'],
-      },
-      {
-        '@type': 'ContactPoint',
         telephone: currentCompany.whatsapp,
         contactType: 'customer support',
         url: currentCompany.whatsappUrl,

@@ -106,7 +106,6 @@ export const SITE_INFO = {
   tagline: company.tagline,
   phone: company.phonePrimary,
   phoneRaw: company.phonePrimary,
-  phoneSecondary: company.phoneSecondary,
   whatsapp: company.whatsapp,
   whatsappUrl: company.whatsappUrl,
   address: company.coverage,
@@ -120,7 +119,6 @@ export const SITE_INFO_EN = {
   tagline: COMPANY_EN.tagline,
   phone: COMPANY_EN.phonePrimary,
   phoneRaw: COMPANY_EN.phonePrimary,
-  phoneSecondary: COMPANY_EN.phoneSecondary,
   whatsapp: COMPANY_EN.whatsapp,
   whatsappUrl: COMPANY_EN.whatsappUrl,
   address: COMPANY_EN.coverage,
@@ -688,7 +686,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     bio: 'متمرس في أحدث أجهزة الحقن المجهري والرش الضبابي وتوزيع الجل في الأماكن الحساسة كالمطابخ والمنشآت الغذائية.',
     image: COMPANY_IMAGES.residentialInspection,
     experience: 'خبرة ميدانية متخصصة',
-    phone: company.phoneSecondary,
+    phone: company.phonePrimary,
     email: 'support@hard-pest.com',
     social: { linkedin: '#', twitter: '#', facebook: '#' },
     skills: [
@@ -725,7 +723,7 @@ export const TEAM_MEMBERS_EN: TeamMember[] = [
     bio: 'Experienced in modern micro-injection equipment, misting systems, and precision odorless gel application in sensitive areas such as kitchens and food facilities.',
     image: COMPANY_IMAGES.residentialInspection,
     experience: 'Specialized Field Expertise',
-    phone: company.phoneSecondary,
+    phone: company.phonePrimary,
     email: 'support@hard-pest.com',
     social: { linkedin: '#', twitter: '#', facebook: '#' },
     skills: [
@@ -1120,7 +1118,7 @@ export const FAQS_DATA: FaqItem[] = [
   {
     id: '3',
     question: 'ما هي طريقة التواصل وحجز موعد المكافحة في مصر؟',
-    answer: 'يمكنك التواصل معنا مباشرة عبر الاتصال بالأرقام: 01000989063 أو 01000989064، أو مراسلتنا فوراً عبر الواتساب على 01000989063 لحجز موعد المكافحة وتأكيده لموقعك.',
+    answer: `يمكنك الاتصال بنا على ${company.phonePrimary} أو مراسلتنا عبر واتساب على ${company.whatsapp} لحجز موعد المكافحة وتأكيده.`,
     category: 'التواصل والخدمة',
     categoryKey: 'Service',
   },
@@ -1165,7 +1163,7 @@ export const FAQS_DATA_EN: FaqItem[] = [
   {
     id: '3',
     question: 'How can I contact you and book an inspection in Egypt?',
-    answer: 'You can reach us directly by calling 01000989063 or 01000989064, or message us immediately on WhatsApp at 01000989063 to schedule a convenient inspection time for your location.',
+    answer: `Call ${COMPANY_EN.phonePrimary} or message us on WhatsApp at ${COMPANY_EN.whatsapp} to schedule an inspection.`,
     category: 'Service & Booking',
     categoryKey: 'Service',
   },

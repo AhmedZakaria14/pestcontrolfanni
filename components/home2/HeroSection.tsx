@@ -248,22 +248,6 @@ export default function HeroSection({ onOpenBooking, onOpenVideo }: HeroSectionP
                   </a>
                 </div>
               </div>
-
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#C7F268]">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="block text-[11px] text-white/60">{t.heroSecondaryLine}</span>
-                  <a
-                    href={company.phoneSecondaryRaw}
-                    dir="ltr"
-                    className="font-bold text-white/90 hover:text-[#C7F268]"
-                  >
-                    {company.phoneSecondary}
-                  </a>
-                </div>
-              </div>
             </motion.div>
           </div>
 
